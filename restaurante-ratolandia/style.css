@@ -1,0 +1,97 @@
+:root{
+  --bg:#fffdf6;
+  --surface:#ffffff;
+  --muted:#6b6b6b;
+  --text:#22222a;
+  --brand:#6b4f2b;
+  --brand-contrast:#ffdca3;
+  --accent:#0078d4;
+  --success:#0b8043;
+  --danger:#b45309;
+  --radius:10px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+header{
+  background:linear-gradient(90deg,var(--brand),#8a6239);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,0.12);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.brand h1{font-size:18px;margin:0}
+
+nav{display:flex;gap:14px;align-items:center}
+nav a{color:var(--brand-contrast);text-decoration:none;font-weight:600}
+
+.container{max-width:1100px;margin:0 auto;padding:22px}
+.main-container{display:flex;gap:24px}
+
+.menu{flex:2}
+.avisos{flex:1;background:linear-gradient(180deg,#fff7eb,#fff4df);padding:16px;border-radius:var(--radius);box-shadow:0 8px 26px rgba(107,79,43,0.06)}
+
+.produto{background:var(--surface);padding:16px;margin-bottom:16px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.04);display:flex;gap:12px;align-items:center}
+.produto .meta{flex:1}
+.produto h3{margin:0 0 6px}
+.produto p{margin:0;color:var(--muted)}
+
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-secondary{background:#f2f2f2;color:var(--text)}
+
+footer{background:#fafafa;text-align:center;padding:18px;margin-top:28px;border-top:1px solid #efefef}
+
+/* Forms and cards */
+.card{background:var(--surface);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+.login-container{width:360px;margin:48px auto;padding:22px;border-radius:12px;background:linear-gradient(180deg,var(--surface),#fbfbfb);}
+.login-container h1{font-size:20px;margin:0 0 14px;text-align:center}
+.form-group{margin-bottom:14px}
+label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+input[type="email"],input[type="password"],input[type="text"],textarea,select{width:100%;padding:12px;border:1px solid #e6e6e9;border-radius:10px;font-size:14px;transition:box-shadow .15s, border-color .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 6px 24px rgba(0,120,212,0.12)}
+.form-row{display:flex;align-items:center;gap:8px}
+.small{font-size:13px;color:var(--muted)}
+.links{margin-top:12px;text-align:center;font-size:13px}
+.links a{color:var(--accent);text-decoration:none}
+
+/* Carrinho */
+#cart-list{list-style:none;padding:0;margin:8px 0}
+#cart-list li{background:linear-gradient(180deg,#fff,#fbfbfb);padding:10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+#order-message{padding:12px;border-radius:8px}
+
+.order-success{background:rgba(11,128,67,0.08);border:1px solid rgba(11,128,67,0.14);color:var(--success);}
+.order-warning{background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.12);color:var(--danger);}
+
+/* Utilities */
+.text-center{text-align:center}
+
+@media (max-width:900px){
+  .main-container{flex-direction:column;padding:12px}
+  .login-container{width:92%;margin:28px auto}
+}
+
+/* Focus accessibility */
+button:focus, a:focus, input:focus{outline-offset:3px}
+
+/* Subtle hover */
+.produto, .card{transition:transform .12s ease, box-shadow .12s ease}
+.produto:hover, .card:hover{transform:translateY(-4px)}
+
+/* small helpers for badges */
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;background:rgba(0,0,0,0.06)}

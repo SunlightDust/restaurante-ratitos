@@ -3,9 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login - Restaurante Ratitos</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <main class="login-container card">
+        <h1>Entrar em Ratolandia</h1>
+        <form id="loginForm" action="#" method="post" novalidate>
+            <div class="form-group">
+                <label for="email">E‑mail</label>
+                <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password" placeholder="Senha" required minlength="4">
+            </div>
+            <div class="form-group form-row">
+                <input id="remember" name="remember" type="checkbox">
+                <label for="remember" class="small">Lembrar-me</label>
+            </div>
+            <div class="actions">
+                <a href="#" class="small">Esqueceu a senha?</a>
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </div>
+            <div class="links">
+                <p class="small">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+                <p class="small"><a href="index.html">Voltar à página inicial</a></p>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value;
+            if(!email || !pass){
+                alert('Preencha e‑mail e senha.');
+                return;
+            }
+            // Simulação simples de login: redireciona para index.html
+            // Substitua por autenticação real no servidor conforme necessário.
+            window.location.href = 'index.html';
+        });
+    </script>
 </body>
 </html>
